@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Institucional - Laboratorio Aragón</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* Variables de Color Institucionales */
+        :root {
+            --color-bg-light: #F4FAFD;     
+            --color-primary: #009FE3;      
+            --color-primary-dark: #1D5FA7; 
+            --color-gray-light: #E5E5E5;   
+            --color-deep-navy: #112A46;    
+            --color-white: #ffffff;
+            --font-main: 'Montserrat', sans-serif;
+            --font-heading: 'Playfair Display', serif;
+        }
+
+        /* Reset general */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--color-white);
+            color: var(--color-deep-navy);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--color-primary-dark);
+            color: var(--color-white);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-sitio {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .logo-sitio span {
+            color: var(--color-primary);
+        }
+
+        .tag-proyecto {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: 1px solid var(--color-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-deep-navy) 100%);
+            color: var(--color-white);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--color-primary);
+        }
+
+        /* Intro Section */
+        .intro-section {
+            padding: 60px 0;
+            background-color: var(--color-bg-light);
+            text-align: center;
+        }
+
+        .intro-text h2 {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            color: var(--color-primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .intro-text p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* Galería */
+        .gallery-section {
+            padding: 80px 0;
+            background-color: var(--color-white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--color-primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 50px auto;
+            color: var(--color-primary-dark);
+            opacity: 0.8;
+            font-size: 1.1rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        @media (max-width: 992px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .gallery-grid { grid-template-columns: 1fr; } }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            background-color: var(--color-gray-light);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(29, 95, 167, 0.1) 0%, rgba(17, 42, 70, 0.95) 100%);
+            color: var(--color-white);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            opacity: 0.9; /* Mantener ligeramente visibles los títulos sobre la imagen */
+            transition: opacity 0.4s ease, background 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay { 
+            opacity: 1; 
+            background: linear-gradient(to bottom, rgba(29, 95, 167, 0.3) 0%, rgba(11, 26, 44, 0.98) 100%);
+        }
+
+        .gallery-overlay h3 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+            color: var(--color-white);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .gallery-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .gallery-meta-tag {
+            align-self: flex-start;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Sección del Visor de Manual de Marca */
+        .manual-section {
+            padding: 80px 0;
+            background-color: var(--color-bg-light);
+            border-top: 1px solid var(--color-gray-light);
+        }
+
+        .manual-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--color-white);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(17, 42, 70, 0.05);
+            padding: 24px;
+        }
+
+        .pdf-viewer-container {
+            width: 100%;
+            height: 650px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+            background: #eef2f5;
+        }
+
+        .pdf-viewer-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Sección de Ubicación */
+        .location-section {
+            padding: 60px 0 80px 0;
+            background-color: var(--color-white);
+            text-align: center;
+            border-top: 1px solid var(--color-gray-light);
+        }
+
+        .map-wrapper {
+            max-width: 800px;
+            margin: 30px auto 0 auto;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(17, 42, 70, 0.08);
+            background: var(--color-white);
+            padding: 10px;
+            border: 1px solid var(--color-gray-light);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 350px;
+            border: 0;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .address-text {
+            margin-top: 15px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--color-primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-deep-navy);
+            color: var(--color-white);
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo-sitio">LABORATORIO <span>ARAGÓN</span></div>
+            <div class="tag-proyecto">Portal Institucional</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <p>Presencia clínica orientada hacia el diagnóstico especializado, la innovación y la calidad en la atención de la salud.</p>
+            <div class="hero-meta">
+                <div><strong>Entidad:</strong> Laboratorio Aragón</div>
+                <div><strong>Año:</strong> 2026</div>
+                <div><strong>Especialidad:</strong> Análisis y Ultrasonido</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="intro-section">
+        <div class="container">
+            <div class="intro-text">
+                <h2>El Entorno Clínico</h2>
+                <p>Estructuración de servicios enfocados en la vanguardia médica y tecnológica, garantizando un entorno confiable para todos los pacientes y la comunidad médica de la región.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-section">
+        <div class="container">
+            <h2 class="section-title">Servicios Clínicos</h2>
+            <p class="section-subtitle">Pasa el puntero del mouse sobre cada área para descubrir las soluciones especializadas.</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1579165466511-71e5d475249a?auto=format&fit=crop&q=80&w=600" alt="Área analítica y microscopía">
+                    <div class="gallery-overlay">
+                        <span class="gallery-meta-tag">Tecnología</span>
+                        <h3>Análisis Clínicos</h3>
+                        <p>Infraestructura diseñada para procesar muestras bajo estrictos controles de calidad biológica.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&q=80&w=600" alt="Atención al Paciente">
+                    <div class="gallery-overlay">
+                        <span class="gallery-meta-tag">Servicio</span>
+                        <h3>Calidad Humana</h3>
+                        <p>Personal calificado orientado a brindar una experiencia fluida, óptima y oportuna.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=600" alt="Diagnóstico por Imagen">
+                    <div class="gallery-overlay">
+                        <span class="gallery-meta-tag">Estudios</span>
+                        <h3>Ultrasonido Especializado</h3>
+                        <p>Equipamiento moderno para diagnósticos por imagen detallados, certeros y no invasivos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="manual-section">
+        <div class="container">
+            <h2 class="section-title">Manual de Identidad Visual</h2>
+            <p class="section-subtitle">Consulte el documento oficial técnico y normativo de nuestra identidad corporativa.</p>
+            
+            <div class="manual-container">
+                <div class="pdf-viewer-container">
+                    <iframe src="Presentación de Manual de Marca Minimalista Gris.pdf" title="Manual de Marca Laboratorios Aragón"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location-section">
+        <div class="container">
+            <h2 class="section-title">Nuestra Ubicación</h2>
+            <p class="section-subtitle">Visítanos en nuestras instalaciones e inicia tus estudios clínicos con total confianza.</p>
+            
+            <div class="map-wrapper">
+                <iframe 
+                    src="https://maps.google.com/maps?q=Av.%20105%20Pte.%20924,%20Popular%20Castillotla,%2072470%20Puebla&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+            <p class="address-text">Av. 105 Pte. 924, Popular Castillotla, 72470 Heroica Puebla de Zaragoza, Pue.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Todos los derechos reservados. Laboratorio Aragón.</p>
+            <p>Servicios de Salud y Diagnóstico Clínico</p>
+        </div>
+    </footer>
+
+</body>
+</html>
